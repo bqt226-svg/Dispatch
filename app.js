@@ -89,24 +89,6 @@ function newRequest(title, owner, priority, status = 'Новая', createdAt = D
   return { id, shift: shift.value, shiftType: shiftType.value, title, owner, priority, status, createdAt, closedAt };
 }
 
-byId('form').addEventListener('submit', event => {
-  event.preventDefault();
-  const title = byId('title').value.trim();
-  if (!title || !shift.reportValidity()) {
-    if (!title) notice.textContent = 'Укажите описание заявки.';
-    return;
-  }
-  const request = newRequest(title, byId('owner').value.trim(), byId('priority').value);
-  if (save([...requests, request])) {
-    event.currentTarget.reset();
-    if (filter.value && filter.value !== request.status) {
-      filter.value = '';
-      render();
-    }
-    byId('title').focus();
-  }
-});
-
 byId('demo').addEventListener('click', () => {
   if (!shift.reportValidity()) return;
   if (shiftRequests().length) {
