@@ -21,8 +21,13 @@
 <button class="primary" type="submit" name="view" value="forecast">Прогноз заявок</button>
 <button class="primary" type="submit">Мероприятия</button>
 </form>
+<section aria-labelledby="timesheet-heading">
+<h2 id="timesheet-heading">Табель смены</h2>
+<a href="https://script.google.com/macros/s/AKfycbxOET5M8rOH6n0e0wm-ImjDXtYeUjYSiEU8slVVyYZGY1heCyBzBInxBJBTqW6cfnav/exec?view=timesheet" target="_blank" rel="noopener noreferrer" style="color:#7fe8cf">Открыть табель смены</a>
+</section>
+<details style="margin-top:16px">
+<summary>Архив заявок смены</summary>
 <section>
-<h2>Заявки смены</h2>
 <p id="notice" role="status"></p>
 <div class="toolbar">
 <label>Статус<select id="filter"><option value="">Все</option><option>Новая</option><option>В работе</option><option>Закрыта</option></select></label>
@@ -31,6 +36,7 @@
 <p id="empty" hidden></p>
 <div class="scroll"><table id="table"><thead><tr><th scope="col">Заявка</th><th scope="col">Ответственный</th><th scope="col">Приоритет</th><th scope="col">Статус</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
+</details>
 </main>
 <script src="app.js"></script>
 </body>
