@@ -1,7 +1,6 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const storageKey = 'dispatch.shift-journal.v1';
-const shiftType = byId('shift-type');
 
 function localDate(date) {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
@@ -19,7 +18,7 @@ function render() {
   }
 
   const today = localDate(new Date());
-  const selected = requests.filter(request => request.shift === today && request.shiftType === shiftType.value);
+  const selected = requests.filter(request => request.shift === today);
   const completed = selected.filter(request => request.status === 'Закрыта');
   const duration = completed.reduce((sum, request) => sum + request.closedAt - request.createdAt, 0);
   byId('total').textContent = selected.length;
@@ -29,5 +28,4 @@ function render() {
   byId('average').textContent = completed.length ? Math.round(duration / completed.length / 60000) + ' мин' : '—';
 }
 
-shiftType.addEventListener('change', render);
 render();
