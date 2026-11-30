@@ -5,6 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dispatch — СМЕНА</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+body {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-block: 0;
+}
+.launcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 22px);
+  width: min(100%, 1000px);
+  margin: auto;
+}
+.launcher button {
+  min-height: clamp(88px, 12vw, 124px);
+  padding: 14px 10px;
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  line-height: 1.2;
+}
+@media (max-width: 760px) {
+  .launcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
 </head>
 <body>
 <header><div>DISPATCH</div></header>
@@ -17,7 +48,7 @@
   <option value="5">Главный диспетчер</option>
   <option value="6">Руководитель Диспетчерской</option>
 </select></label></div>
-<form class="toolbar" style="display:flex;justify-content:flex-start;margin-top:22px" action="https://script.google.com/macros/s/AKfycbxOET5M8rOH6n0e0wm-ImjDXtYeUjYSiEU8slVVyYZGY1heCyBzBInxBJBTqW6cfnav/exec" method="get" target="_blank" rel="noopener">
+<form class="launcher" aria-label="Разделы Dispatch" action="https://script.google.com/macros/s/AKfycbxOET5M8rOH6n0e0wm-ImjDXtYeUjYSiEU8slVVyYZGY1heCyBzBInxBJBTqW6cfnav/exec" method="get" target="_blank" rel="noopener">
 <button class="primary" type="submit" name="view" value="forecast">Прогноз заявок</button>
 <button class="primary" type="submit">Мероприятия</button>
 <button class="primary" type="submit" name="view" value="timesheet">Табель</button>
