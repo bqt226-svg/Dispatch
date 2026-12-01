@@ -19,7 +19,7 @@ main {
 }
 .launcher {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   align-items: stretch;
   gap: clamp(12px, 2vw, 22px);
@@ -32,8 +32,16 @@ main {
   font-size: clamp(1rem, 2.2vw, 1.4rem);
   line-height: 1.2;
 }
-@media (max-width: 760px) {
-  .launcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.launcher button:disabled {
+  background: #283341;
+  border-color: #465263;
+  color: #b8c2cf;
+  opacity: 1;
+  cursor: default;
+}
+@media (max-width: 460px) {
+  .launcher { gap: 8px; }
+  .launcher button { padding-inline: 5px; font-size: .875rem; overflow-wrap: anywhere; }
 }
 </style>
 </head>
@@ -53,6 +61,8 @@ main {
 <button class="primary" type="submit">Мероприятия</button>
 <button class="primary" type="submit" name="view" value="timesheet">Табель</button>
 <button class="primary" type="submit" name="view" value="annual">Результаты</button>
+<button type="button" disabled>Официант</button>
+<button type="button" disabled>Офис</button>
 </form>
 </main>
 </body>
