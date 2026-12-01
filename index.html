@@ -43,12 +43,31 @@ main {
   .launcher { gap: 8px; }
   .launcher button { padding-inline: 5px; font-size: .875rem; overflow-wrap: anywhere; }
 }
+.shift-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 100%;
+}
+.top .shift-title h1 {
+  margin: 0;
+  font-size: clamp(2.15rem, 5.4vw, 3.65rem);
+}
 </style>
 </head>
 <body>
 <header><div>DISPATCH</div></header>
 <main>
-<div class="top"><h1>СМЕНА</h1><label><select id="dispatcher" aria-label="Диспетчер">
+<div class="top">
+  <div class="shift-title">
+    <h1>СМЕНА</h1>
+    <select id="company" aria-label="Компания">
+      <option value="" disabled selected>Выберите компанию</option>
+      <option value="litvinenko">ИП Литвиненко</option>
+    </select>
+  </div>
+  <label><select id="dispatcher" aria-label="Диспетчер">
   <option value="1">Диспетчер 1</option>
   <option value="2">Диспетчер 2</option>
   <option value="3">Диспетчер 3</option>
